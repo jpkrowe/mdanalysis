@@ -29,36 +29,34 @@ import numpy as np
 import pytest
 from numpy.testing import assert_allclose
 
-from MDAnalysisTests.datafiles import GRO, XTC
+from MDAnalysisTests.datafiles import PSF, DCD
 
 
 @pytest.fixture()
 def universe():
-    return mda.Universe(GRO, XTC)
+    return mda.Universe(PSF, DCD)
 
 
 def test_gnm(universe, tmpdir, client_GNMAnalysis):
     output = os.path.join(str(tmpdir), "output.txt")
     gnm = mda.analysis.gnm.GNMAnalysis(universe, ReportVector=output)
-    gnm.run(**client_GNMAnalysis)
+    gnm.run(**client_GNMAnalysis, stop=10)
     result = gnm.results
     assert len(result.times) == 10
-    assert_allclose(
-        gnm.results.times, np.arange(0, 1000, 100), atol=1e-3, rtol=0
-    )
+    assert_allclose(gnm.results.times, np.arange(1, 11, 1), atol=1e-3, rtol=0)
     assert_allclose(
         gnm.results.eigenvalues,
         [
-            2.0287113e-15,
-            4.1471575e-15,
-            1.8539533e-15,
-            4.3810359e-15,
-            3.9607304e-15,
-            4.1289113e-15,
-            2.5501084e-15,
-            4.0498182e-15,
-            4.2058769e-15,
-            3.9839431e-15,
+            0.13126376,
+            0.13392431,
+            0.12743532,
+            0.14352937,
+            0.11407571,
+            0.11332975,
+            0.11300234,
+            0.12504052,
+            0.10693059,
+            0.11135193,
         ],
         atol=1e-3,
         rtol=0,
