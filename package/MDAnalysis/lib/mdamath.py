@@ -484,6 +484,29 @@ def evec_sign(eigvectors: npt.ArrayLike) -> npt.NDArray:
     ValueError
         If one or more of the eigenvectors are complex.
 
+    Examples
+    --------
+    The eigenvectors (stored as columns) are flipped so that the largest
+    magnitude component of each is positive:
+
+    >>> import numpy as np
+    >>> from MDAnalysis.lib.mdamath import evec_sign
+    >>> evecs = np.array([[ 1.,  2.],
+    ...                   [ 3., -4.],
+    ...                   [-5.,  6.]])
+    >>> evec_sign(evecs)
+    array([[-1.,  2.],
+           [-3., -4.],
+           [ 5.,  6.]])
+
+    When components are tied in magnitude, the first occurrence is
+    made positive:
+
+    >>> evec_sign(np.array([[-0.5],
+    ...                     [ 0.5]]))
+    array([[ 0.5],
+           [-0.5]])
+
 
     .. versionadded:: 2.12.0
     """

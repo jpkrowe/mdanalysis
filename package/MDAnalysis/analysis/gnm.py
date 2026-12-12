@@ -96,7 +96,7 @@ from .base import AnalysisBase, ResultsGroup
 from ..lib import distances
 from ..lib.util import deprecate
 
-from MDAnalysis.lib.mdamath import evec_sign
+from MDAnalysis.lib import mdamath
 from MDAnalysis.analysis.base import Results
 
 logger = logging.getLogger("MDAnalysis.analysis.GNM")
@@ -280,7 +280,7 @@ class GNMAnalysis(AnalysisBase):
        Changed matrix computation to use ``self_capped_distance`` for proper
        handling of periodic boundary conditions. Changed eigendecomposition to
        use ``np.linalg.eigh`` rather than ``np.linalg.svd``. The signs of
-       ``results.eigenvectors`` now follow a deterministic convention
+       ``results.eigenvectors`` now follow a deterministic convention.
     """
 
     _analysis_algorithm_is_parallelizable = True
@@ -391,7 +391,7 @@ class GNMAnalysis(AnalysisBase):
         # Save the results somewhere useful in some useful format. Usefully.
         self._generate_output(
             evals,
-            evec_sign(evecs),
+            mdamath.evec_sign(evecs),
             self.results,
             ReportVector=self.ReportVector,
             counter=self._ts.frame,
