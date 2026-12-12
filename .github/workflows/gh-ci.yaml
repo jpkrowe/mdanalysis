@@ -282,11 +282,11 @@ jobs:
 
     - name: build_package_sdist
       run: |
-        pipx run build --sdist --outdir dist package
+        pipx run --python /usr/bin/python3 build --sdist --outdir dist package
 
     - name: build_testsuite_sdist
       run: |
-        pipx run build --sdist --outdir dist testsuite
+        pipx run --python /usr/bin/python3 build --sdist --outdir dist testsuite
 
     - name: check_package_build
       run: |
